@@ -1,6 +1,7 @@
 #pragma once
 
 #include "GlobalNamespace/BeatmapKey.hpp"
+#include "EmptyBeatmapKey.hpp"
 #include "config-utils/shared/config-utils.hpp"
 
 namespace JDFixer {

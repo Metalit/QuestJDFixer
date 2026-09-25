@@ -17,7 +17,7 @@
 #include "metacore/shared/ui.hpp"
 #include "utils.hpp"
 
-static GlobalNamespace::BeatmapKey currentBeatmap = {};
+static GlobalNamespace::BeatmapKey currentBeatmap = JDFixer::EmptyBeatmapKey();
 static JDFixer::Values currentLevelValues = {};
 static float lastSpeed = 0;
 static float currentNps = 0;
@@ -814,7 +814,7 @@ void JDFixer::UpdateLevel(GlobalNamespace::BeatmapKey beatmap, float speed) {
     if (beatmap.IsValid())
         currentBeatmap = beatmap;
     if (currentBeatmap.IsValid() && !MetaCore::Songs::FindLevel(currentBeatmap))
-        currentBeatmap = {};
+        currentBeatmap = EmptyBeatmapKey();
     if (!currentBeatmap.IsValid())
         return;
     currentLevelValues = GetLevelDefaults(currentBeatmap, speed);
@@ -832,7 +832,7 @@ void JDFixer::UpdateLevel(GlobalNamespace::BeatmapKey beatmap, float speed) {
 
 void JDFixer::UpdateNotesPerSecond(float nps) {
     currentNps = nps;
-    UpdateLevel({}, lastSpeed);
+    UpdateLevel(EmptyBeatmapKey(), lastSpeed);
 }
 
 JDFixer::LevelPreset JDFixer::GetAppliedValues() {
