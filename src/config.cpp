@@ -832,7 +832,7 @@ void JDFixer::UpdateLevel(GlobalNamespace::BeatmapKey beatmap, float speed) {
 
 void JDFixer::UpdateNotesPerSecond(float nps) {
     currentNps = nps;
-    UpdateLevel({}, lastSpeed);
+    UpdateLevel({nullptr, 0, nullptr}, lastSpeed);
 }
 
 JDFixer::LevelPreset JDFixer::GetAppliedValues() {
