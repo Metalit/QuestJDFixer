@@ -193,7 +193,7 @@ MAKE_HOOK_MATCH(
 
     modifierSpeed = JDFixer::GetNJSModifier(self->gameplayModifiers->songSpeedMul);
 
-    JDFixer::UpdateLevel({}, modifierSpeed);
+    JDFixer::UpdateLevel({nullptr, 0, nullptr}, modifierSpeed);
 }
 
 extern "C" void setup(CModInfo* info) {
